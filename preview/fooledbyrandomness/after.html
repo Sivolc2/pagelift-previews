@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N. N. Taleb — Scholar, Author, Researcher</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #1a1a1a;
+      --muted:    #5a5a5a;
+      --faint:    #8a8a8a;
+      --rule:     #e0e0e0;
+      --bg:       #fafaf8;
+      --paper:    #ffffff;
+      --accent:   #8b1a1a;  /* deep burgundy — scholarly, authoritative */
+      --accent-lt:#f9f0f0;
+      --r: 6px;
+
+      --fs-xs: 0.72rem;
+      --fs-sm: 0.85rem;
+      --fs-md: 1rem;
+      --fs-lg: 1.2rem;
+      --fs-xl: 1.5rem;
+      --fs-2xl: 2rem;
+      --fs-3xl: 2.8rem;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: var(--fs-md);
+    }
+
+    /* ─── Navigation ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 clamp(16px, 5vw, 64px);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-name {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 700;
+      font-size: var(--fs-md);
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── Hero ─── */
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 72px clamp(16px, 5vw, 64px) 64px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: start;
+    }
+    .hero-text h1 {
+      font-size: var(--fs-3xl);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .hero-text .subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--fs-sm);
+      color: var(--faint);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-text .bio {
+      font-size: var(--fs-md);
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: var(--r);
+      text-decoration: none;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .btn-secondary {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 10px 22px;
+      border-radius: var(--r);
+      text-decoration: none;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+    }
+    .hero-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c9a96e 0%, #8b6914 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ─── Section wrapper ─── */
+    .section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px clamp(16px, 5vw, 64px);
+    }
+    .section + .section {
+      border-top: 1px solid var(--rule);
+    }
+    .section-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 24px;
+    }
+
+    /* ─── Books (Incerto) ─── */
+    .incerto-intro {
+      font-size: var(--fs-lg);
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+    }
+    .book-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: box-shadow 0.18s;
+    }
+    .book-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .book-spine {
+      height: 180px;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      position: relative;
+    }
+    .book-spine-1 { background: linear-gradient(160deg, #1a1a2e, #16213e); }
+    .book-spine-2 { background: linear-gradient(160deg, #2d0000, #6b0f1a); }
+    .book-spine-3 { background: linear-gradient(160deg, #0d2137, #1a4567); }
+    .book-spine-4 { background: linear-gradient(160deg, #1a2e00, #2d6a4f); }
+    .book-spine-5 { background: linear-gradient(160deg, #2e1a00, #6b4226); }
+    .book-spine-title {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: rgba(255,255,255,0.95);
+      line-height: 1.3;
+    }
+    .book-meta {
+      padding: 12px;
+    }
+    .book-year {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--fs-xs);
+      color: var(--faint);
+    }
+    .book-desc {
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* ─── Essays ─── */
+    .essays-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .essay-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 20px;
+    }
+    .essay-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .essay-title {
+      font-size: var(--fs-md);
+      font-weight: 400;
+      color: var(--ink);
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .essay-title:hover { color: var(--accent); }
+    .essay-tag {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--fs-xs);
+      color: var(--faint);
+      white-space: nowrap;
+    }
+
+    /* ─── About ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-body p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: var(--fs-md);
+    }
+    .about-body p:last-child { margin-bottom: 0; }
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .stat {
+      background: var(--accent-lt);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 var(--r) var(--r) 0;
+    }
+    .stat-n {
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-l {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--fs-xs);
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ─── Contact ─── */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .contact-item {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .contact-item:hover { color: var(--accent); }
+    .contact-dot {
+      color: var(--rule);
+      user-select: none;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.4);
+      padding: 24px clamp(16px, 5vw, 64px);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: var(--fs-xs);
+      text-align: center;
+    }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 640px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+      }
+      .hero-photo { display: none; }
+      .hero-text h1 { font-size: var(--fs-2xl); }
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Site navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-name">N. N. Taleb</a>
+      <ul class="nav-links">
+        <li><a href="#books">Incerto</a></li>
+        <li><a href="#essays">Essays</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ── Hero ── -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-text">
+        <p class="subtitle">Scholar &middot; Author &middot; Researcher</p>
+        <h1>Nassim Nicholas Taleb</h1>
+        <p class="bio">
+          My work centers on uncertainty, probability, and the nature of randomness—
+          particularly how we fail to understand rare events and their outsized consequences.
+          The Incerto is a five-volume investigation into opacity, chance, human error, risk,
+          and decision-making under uncertainty.
+        </p>
+        <div class="hero-links">
+          <a href="#books" class="btn-primary">Read the Incerto</a>
+          <a href="#essays" class="btn-secondary">Recent essays</a>
+        </div>
+      </div>
+      <div class="hero-photo" aria-hidden="true">
+        &#128218;
+      </div>
+    </section>
+
+    <!-- ── Books ── -->
+    <section class="section" id="books" aria-labelledby="books-heading">
+      <p class="section-label" id="books-heading">The Incerto Series</p>
+      <p class="incerto-intro">
+        Five volumes on opacity, chance, human error, risk, and decision-making
+        under uncertainty—together forming a single philosophical and practical essay.
+      </p>
+      <div class="books-grid">
+        <article class="book-card">
+          <div class="book-spine book-spine-1">
+            <div class="book-spine-title">Fooled by Randomness</div>
+          </div>
+          <div class="book-meta">
+            <div class="book-year">2001</div>
+            <p class="book-desc">The hidden role of chance in life and markets.</p>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-spine book-spine-2">
+            <div class="book-spine-title">The Black Swan</div>
+          </div>
+          <div class="book-meta">
+            <div class="book-year">2007</div>
+            <p class="book-desc">The impact of the highly improbable.</p>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-spine book-spine-3">
+            <div class="book-spine-title">The Bed of Procrustes</div>
+          </div>
+          <div class="book-meta">
+            <div class="book-year">2010</div>
+            <p class="book-desc">Philosophical and practical aphorisms.</p>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-spine book-spine-4">
+            <div class="book-spine-title">Antifragile</div>
+          </div>
+          <div class="book-meta">
+            <div class="book-year">2012</div>
+            <p class="book-desc">Things that gain from disorder.</p>
+          </div>
+        </article>
+        <article class="book-card">
+          <div class="book-spine book-spine-5">
+            <div class="book-spine-title">Skin in the Game</div>
+          </div>
+          <div class="book-meta">
+            <div class="book-year">2018</div>
+            <p class="book-desc">Hidden asymmetries in daily life.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── Essays ── -->
+    <section class="section" id="essays" aria-labelledby="essays-heading">
+      <p class="section-label" id="essays-heading">Recent Writings</p>
+      <div class="essays-list">
+        <div class="essay-item">
+          <a href="https://medium.com/@nntaleb" class="essay-title">
+            Statistical Consequences of Fat Tails — Technical Incerto, Vol. 1
+          </a>
+          <span class="essay-tag">Technical &middot; 2024</span>
+        </div>
+        <div class="essay-item">
+          <a href="https://medium.com/@nntaleb" class="essay-title">
+            IQ is largely a pseudoscientific swindle
+          </a>
+          <span class="essay-tag">Essay &middot; 2019</span>
+        </div>
+        <div class="essay-item">
+          <a href="https://medium.com/@nntaleb" class="essay-title">
+            The Most Intolerant Wins: The Dominance of the Stubborn Minority
+          </a>
+          <span class="essay-tag">Essay &middot; 2016</span>
+        </div>
+        <div class="essay-item">
+          <a href="https://medium.com/@nntaleb" class="essay-title">
+            On the Super-Additivity and Convexity of Wealth
+          </a>
+          <span class="essay-tag">Technical &middot; 2023</span>
+        </div>
+        <div class="essay-item">
+          <a href="https://medium.com/@nntaleb" class="essay-title">
+            All essays and technical papers &rarr;
+          </a>
+          <span class="essay-tag">Medium</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── About ── -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <p class="section-label" id="about-heading">About</p>
+      <div class="about-grid">
+        <div class="about-body">
+          <p>
+            Nassim Nicholas Taleb spent 21 years as a quantitative trader before
+            becoming a researcher in mathematical finance and probability. He is
+            Distinguished Professor of Risk Engineering at NYU Tandon School of Engineering.
+          </p>
+          <p>
+            His work focuses on the mathematical and practical problems of uncertainty,
+            probability, and what to do in a world we don't understand. The Incerto has
+            sold over 5 million copies and has been translated into 35 languages.
+          </p>
+          <p>
+            Current research involves the statistical properties of fat-tailed distributions
+            and the epistemology of uncertainty in social science.
+          </p>
+        </div>
+        <aside class="about-stats" aria-label="At a glance">
+          <div class="stat">
+            <div class="stat-n">5</div>
+            <div class="stat-l">Volumes in the Incerto</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n">35+</div>
+            <div class="stat-l">Languages translated</div>
+          </div>
+          <div class="stat">
+            <div class="stat-n">21yr</div>
+            <div class="stat-l">Options trading career</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <p class="section-label" id="contact-heading">Find me</p>
+      <div class="contact-row">
+        <a href="https://twitter.com/nntaleb" class="contact-item">&#120143; @nntaleb</a>
+        <span class="contact-dot">&middot;</span>
+        <a href="https://medium.com/@nntaleb" class="contact-item">Medium essays</a>
+        <span class="contact-dot">&middot;</span>
+        <a href="https://scholar.google.com/citations?user=59tEABQAAAAJ" class="contact-item">Google Scholar</a>
+        <span class="contact-dot">&middot;</span>
+        <a href="https://www.academia.edu/NassimTaleb" class="contact-item">Academia.edu</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; N. N. Taleb &middot; fooledbyrandomness.com &middot;
+    <em>This page is a PageLift design prototype — not the author's official site.</em>
+  </footer>
+
+</body>
+</html>

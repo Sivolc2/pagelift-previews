@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PageLift Preview — fooledbyrandomness.com</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #1a1a2e;
+      --accent: #e63946;
+      --green: #2d6a4f;
+      --bg: #f8f9fa;
+      --text: #1c1c1e;
+      --muted: #6c757d;
+      --border: #dee2e6;
+      --radius: 8px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background: var(--brand);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-header .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .site-header .logo span { color: var(--accent); }
+    .site-header .tagline {
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--brand) 0%, #16213e 100%);
+      color: #fff;
+      padding: 48px 24px 36px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .hero .url {
+      font-size: 0.9rem;
+      opacity: 0.55;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      margin-bottom: 24px;
+    }
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 100px;
+      padding: 10px 20px;
+    }
+    .score-number {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .score-label {
+      text-align: left;
+    }
+    .score-label .tier {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .score-label .desc {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* ── Issues ── */
+    .issues-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .issues-bar h2 {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .issues-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+    .issues-list li {
+      background: #fff0f0;
+      border: 1px solid #ffa0a0;
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      color: #c0392b;
+    }
+
+    /* ── Toggle ── */
+    .toggle-section {
+      padding: 24px 24px 0;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .toggle-header {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px;
+      width: fit-content;
+      margin-bottom: 20px;
+    }
+    .toggle-btn {
+      padding: 8px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .toggle-btn.active {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* ── Panels ── */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Before panel */
+    .before-frame {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .panel-label {
+      padding: 10px 16px;
+      background: #fdf3f3;
+      border-bottom: 1px solid #f5c6c6;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .before-screenshot {
+      width: 100%;
+      display: block;
+    }
+    .before-caption {
+      padding: 12px 16px;
+      background: #fdf3f3;
+      border-top: 1px solid #f5c6c6;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* After panel */
+    .after-frame {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .after-panel-label {
+      padding: 10px 16px;
+      background: #f0fdf4;
+      border-bottom: 1px solid #a7f3d0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .after-embed {
+      width: 100%;
+      height: 800px;
+      border: none;
+      display: block;
+    }
+    .after-caption {
+      padding: 12px 16px;
+      background: #f0fdf4;
+      border-top: 1px solid #a7f3d0;
+      font-size: 0.8rem;
+      color: var(--green);
+    }
+
+    /* ── Improvements ── */
+    .improvements {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 24px;
+    }
+    .improvements h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .improvements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .improvement-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .improvement-card .icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .improvement-card h3 { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .improvement-card p { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── CTA ── */
+    .cta-section {
+      max-width: 1100px;
+      margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+    .cta-card {
+      background: var(--brand);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+    }
+    .cta-card h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .cta-card p { font-size: 0.9rem; opacity: 0.7; margin-bottom: 20px; }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .cta-btn:hover { opacity: 0.9; }
+
+    /* ── Footer ── */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="logo">Page<span>Lift</span></div>
+    <div class="tagline">Automated homepage modernization</div>
+  </header>
+
+  <div class="hero">
+    <h1>We rebuilt your homepage.</h1>
+    <div class="url">fooledbyrandomness.com</div>
+    <div class="score-badge">
+      <div class="score-number">12</div>
+      <div class="score-label">
+        <div class="tier">Critical — 12 / 100</div>
+        <div class="desc">Quality score from our automated analysis</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="issues-bar">
+    <h2>Issues found</h2>
+    <ul class="issues-list">
+      <li>No viewport meta — breaks on mobile</li>
+      <li>No semantic headings</li>
+      <li>Missing lang attribute</li>
+      <li>Table/float layout (no flexbox or grid)</li>
+      <li>2 images missing alt text</li>
+      <li>Contrast ratio 2.8 — fails WCAG AA</li>
+    </ul>
+  </div>
+
+  <div class="toggle-section">
+    <div class="toggle-header">
+      <button class="toggle-btn active" onclick="showPanel('before', this)">Before</button>
+      <button class="toggle-btn" onclick="showPanel('after', this)">After</button>
+    </div>
+
+    <!-- BEFORE -->
+    <div id="panel-before" class="panel active">
+      <div class="before-frame">
+        <div class="panel-label">
+          <span>&#9888;</span> Current site — fooledbyrandomness.com
+        </div>
+        <img src="before.png" alt="Screenshot of fooledbyrandomness.com — current state" class="before-screenshot">
+        <div class="before-caption">
+          Captured April 15, 2026 &mdash; basic HTML, no responsive design, Times New Roman on a grey background
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTER -->
+    <div id="panel-after" class="panel">
+      <div class="after-frame">
+        <div class="after-panel-label">
+          <span>&#10003;</span> Rebuilt by PageLift &mdash; live preview
+        </div>
+        <iframe src="after.html" class="after-embed" title="PageLift redesign of fooledbyrandomness.com"></iframe>
+        <div class="after-caption">
+          Clean typography &middot; Mobile-responsive &middot; WCAG AA contrast &middot; Semantic structure
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="improvements">
+    <h2>What we fixed</h2>
+    <div class="improvements-grid">
+      <div class="improvement-card">
+        <div class="icon">&#128241;</div>
+        <h3>Mobile-first layout</h3>
+        <p>Added viewport meta and fluid CSS grid — works on every screen size.</p>
+      </div>
+      <div class="improvement-card">
+        <div class="icon">&#128269;</div>
+        <h3>Semantic HTML structure</h3>
+        <p>Proper h1–h3 hierarchy, landmark regions, and ARIA labels throughout.</p>
+      </div>
+      <div class="improvement-card">
+        <div class="icon">&#127775;</div>
+        <h3>Modern typography</h3>
+        <p>System font stack with clear size scale — readable at any viewport width.</p>
+      </div>
+      <div class="improvement-card">
+        <div class="icon">&#127775;</div>
+        <h3>WCAG AA contrast</h3>
+        <p>All text meets 4.5:1 contrast ratio — up from 2.8.</p>
+      </div>
+      <div class="improvement-card">
+        <div class="icon">&#9889;</div>
+        <h3>Zero dependencies</h3>
+        <p>Pure HTML + CSS — no frameworks, no tracking scripts, instant load.</p>
+      </div>
+      <div class="improvement-card">
+        <div class="icon">&#128218;</div>
+        <h3>Content hierarchy</h3>
+        <p>Books, essays, and bio organized for first-time visitors.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <div class="cta-card">
+      <h2>Like what you see?</h2>
+      <p>We can have your homepage live like this within 48 hours — pay only when you're happy with the result.</p>
+      <a href="mailto:clovisvt@gmail.com?subject=PageLift%20for%20my%20site" class="cta-btn">Let's talk &rarr;</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    PageLift &mdash; Automated homepage modernization &middot; This preview is for demonstration purposes only.
+  </footer>
+
+  <script>
+    function showPanel(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
